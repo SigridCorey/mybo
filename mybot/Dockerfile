@@ -9,10 +9,9 @@ RUN npm install -g pnpm@10
 
 WORKDIR /app
 
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
+COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 
 COPY lib/ ./lib/
-COPY scripts/ ./scripts/
 COPY artifacts/api-server/ ./artifacts/api-server/
 
 RUN pnpm install --frozen-lockfile
